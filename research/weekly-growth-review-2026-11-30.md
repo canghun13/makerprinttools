@@ -62,9 +62,13 @@ Compare decimal coefficients for validated values before formatting, treating ex
 - Local Chrome: 90 configurations, 15 pages × 1440/1280/1024/900/768/390, all 42 finite defaults, six changed-input/restore controls, plus target exact/short/surplus/staged/zero/invalid/Copy/Reset/focus/menu and large finite result at 390px. Zero captured console/JS/resource errors or clipping/overflow/brand overlap. Visually inspected homepage, hub, filament conversion/target, cost, settings, geometry and About screens.
 - Local A4: actual one-page Chrome PDF, current five inputs/units, 110 g need/100 g model/0 g and sufficiency, canonical and limitation note, without controls/navigation/footer. Verified text and Poppler rendering. Physical printer/native interactive dialog untested.
 
-## Deployment checkpoint
+## Deployment and public checks
 
-Implementation ready after local QA; exact-SHA Pages, deployed source parity and public browser/print verification pending.
+Implementation `e939826aa64d6ddb302b2df3c71c4a9f153e4628` (`Fix filament stock sufficiency at decimal boundaries`) pushed to verified `main`; actual remote SHA matched. [GitHub Pages 46381986419](https://github.com/canghun13/makerprinttools/actions/runs/46381986419) succeeded for that exact SHA. One initial post-deploy Volumetric Flow request returned 503; subsequent direct probes and the full 82-page comparison returned 200. All 82 HTML and eight assets matched the implementation after line-ending/outer-whitespace normalization, including the versioned target runtime. HTTPS/apex, canonical, robots, sitemap, GA4, noindex and 11 Googlebot-UA probes checked.
+
+Public Chrome passed all 90 configurations, 42 finite defaults and six changed-and-restored controls, with no captured errors, clipped controls or overflow. The target exact-stock case, true deficits/surplus, changed/invalid inputs, Copy, Reset, keyboard order and mobile menu all passed, including a 2,000,000 g result at 390px. Inspected the target desktop and 390px mobile render and the actual one-page public A4 PDF: five current values/units, 110 g required, 100 g model basis, 0 g balance, enough status and canonical/limitation note without controls and site chrome. Physical printing and native dialog not tested.
+
+Documentation-only closeout: `Record filament stock deployment and weekly review` (resolve with `git log -1`). No public source changes after the full QA. Verify final exact-SHA Pages outcome, public source parity and local/cached/actual-main equality with a clean worktree. Live QA may contribute to future page views.
 
 ## Next state
 
