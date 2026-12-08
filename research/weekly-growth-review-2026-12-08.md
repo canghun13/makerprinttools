@@ -57,9 +57,13 @@ Use the existing exact decimal resin inventory helper for whole-print count (no 
 - Local Chrome: 96 configurations across 16 pages at 1440/1280/1024/900/768/390px; 42 finite defaults, six changed/restored controls, target exact/lower/upper/zero cases, 14 ordinary invalid inputs plus malformed text and overflow, Copy/Reset/focus/menu and 2,000,000 prints at 390px. No captured errors or clipping/overflow. Representative screens inspected.
 - Actual Chrome A4 PDF one page: current five values/units, 5.5 / 110 ml / 121 g / six prints, canonical/limitation note, no controls or site navigation. Text and Poppler render inspected; physical printing/native dialog untested. User-managed homepage badges (KittyLaunch, LaunchBuff, BoostDomainRating and others) untouched.
 
-## Deployment checkpoint
+## Deployment and public checks
 
-Implementation ready after local QA. Exact-SHA Pages, public source parity and live browser/print checks pending.
+Implementation `2e05818df6c3a93f8b2fd558d73e12ffbda7f776` (`Fix resin cost whole-print yield and validation`) pushed to verified `main` and the actual remote SHA matched. [GitHub Pages 48001806156](https://github.com/canghun13/makerprinttools/actions/runs/48001806156) succeeded for that exact SHA. All 82 public HTML pages and eight assets match source after line-ending/outer-whitespace normalization, including `site.js?v=20261208`. HTTPS/apex, canonical, robots, sitemap, GA4, noindex absence and 31 Coverage Googlebot-UA probes passed.
+
+Public Chrome passed 96 configurations over 16 pages, 42 finite defaults and six changed-and-restored controls, without captured console/JS/first-party error, clipping or overflow. Exact/lower/upper decimal volumes, blank vs explicit zero price, rejected actions, Copy/Reset/keyboard/mobile menu and a two-million-print display at 390px passed. Desktop/mobile and representative public PNGs match the inspected local renders; actual public A4 PDF text and rendered image verified, with five live inputs/units, cost 5.5, 110 ml, 121 g, six prints, canonical/limitation note and hidden chrome. Physical printer/native dialog untested.
+
+Documentation-only closeout `Record resin cost deployment and weekly review` (resolve via `git log -1`), no public source changes after full QA. Verify the final exact-SHA Pages outcome, deployed-source match and local/cached/actual-main equality. Public QA may contribute to future direct/pageviews.
 
 ## Next state
 
