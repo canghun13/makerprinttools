@@ -1,6 +1,16 @@
 # MakerPrintTools Handover
 
-## Latest operational state — 2026-12-08
+## Latest operational state — 2026-12-22 (Claude, 1/3: blank-input fix)
+
+- Maintainer change: from 2026-12-22 this site is maintained by Claude (Anthropic) in a chat session with the owner. Codex history below is kept as-is.
+- Start: local/remote main `89fb840` (Dec 8), clean. Pages deployment of `89fb840` succeeded; live Resin Cost page matched the Dec 8 change.
+- **FIX — blank inputs silently calculated as 0.** `Number('')` is 0, so 17 of the 26 calculators run by `site.js` treated an empty box as zero (reproduced live: 3D Print Cost with a blank spool price returned 6.71 with material cost 0 instead of an error). Only the nine calculators fixed one by one since Oct 15 rejected blanks.
+- Change (`assets/js/site.js` only): `siteCalculators` set (the 26 types `site.js` owns); `blankRequiredField()` rejects any empty/whitespace visible number input before calculating. Optional exceptions: Model Scale `weight`; `density` when a preset material (not `custom`) is selected. Error clears the result and disables Copy/Print on all 26 (previously only 10). Reset button now added to all 26 (previously 11). Forms owned by `production-planning.js`, `motion-mechanics.js`, `filament-recycling.js` are no longer touched by `site.js` (those scripts already treat blanks as NaN). No formula, default, URL, SEO or HTML change; HTML cache query strings left unchanged.
+- New `scripts/blank-input-qa.mjs`: parses every `site.js` calculator page, checks the default result, then blanks each number field: 26 calculators / 216 blank cases rejected / 2 optional blanks accepted. Fails against the previous `site.js`.
+- QA: all **18 suites PASS**. Local Chrome (Playwright): 82 pages × 1440/1024/390 = 246 loads, no JS error or horizontal overflow; 42 calculators show a default result; 193 in-browser blank/restore cases pass.
+- Repeat with `node scripts/blank-input-qa.mjs`.
+
+## Previous operational state — 2026-12-08
 
 - Weekly operations: **FIX — technical defect corrected**, Resin Cost Calculator only. Live 100 ml + 10% allowance, 660 ml bottle at 33 and 1.1 g/ml returned five full prints (should be six); blank bottle price silently calculated zero. Reused existing exact decimal bottle-count helper before flooring, required every field, preserved explicit zero price and original default 2.29 / 13 prints, guarded derived values, cleared stale results and blocked invalid Copy/Print. Added Reset and canonical/limitation print note.
 - Start local HEAD, cached origin/main and actual remote main: `c873d0df159d6acf80c07b9172d423adaecc003c`. Verified fetch/push origin before fetch, clean 0/0, safe fast-forward pull already current. Handover and prior research/exclusion history reviewed; all user work preserved.
