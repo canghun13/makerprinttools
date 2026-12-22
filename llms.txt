@@ -6,6 +6,8 @@
 - [Homepage](https://makerprinttools.com/): Site overview and featured tools
 - [Tools](https://makerprinttools.com/tools/): Complete calculator directory
 - [About](https://makerprinttools.com/about/): Scope, methods, and limitations
+- [Contact](https://makerprinttools.com/contact/): Report calculator issues or send feedback
+- [Privacy](https://makerprinttools.com/privacy/): Analytics use and local calculator processing
 
 ## Calculators
 - [3D Print Cost Calculator](https://makerprinttools.com/tools/cost/3d-print-cost-calculator/): Material, energy, labor, machine, and failure-adjusted cost
@@ -29,14 +31,19 @@
 - [Wall Thickness Calculator](https://makerprinttools.com/tools/print-settings/wall-thickness-calculator/): Target wall thickness translated into perimeter count
 - [Resin Bottle Yield Calculator](https://makerprinttools.com/tools/resin/resin-bottle-yield-calculator/): Bottle yield and resin inventory for a production run
 - [Hollow Model Resin Savings Calculator](https://makerprinttools.com/tools/resin/hollow-model-resin-savings-calculator/): Solid versus hollow resin use and avoided material cost
+- [Print Time Estimator](https://makerprinttools.com/tools/print-settings/print-time-estimator/): Print time from extrusion path length, travel length, speeds, and overhead
+- [Infill Material Estimator](https://makerprinttools.com/tools/filament/infill-material-estimator/): Internal infill volume and mass from model envelope, shell, infill, and density
+- [Support Material Estimator](https://makerprinttools.com/tools/filament/support-material-estimator/): Support mass with interface and loss allowances
+- [Scale to Fit Build Volume Calculator](https://makerprinttools.com/tools/geometry/scale-to-fit-build-volume-calculator/): Largest uniform scale that fits a build volume with clearance
+- [Break-even Units Calculator](https://makerprinttools.com/tools/business/break-even-units-calculator/): Units to sell to recover setup cost after variable cost and fees
 
 ## Guides and reference
 - [Guides](https://makerprinttools.com/guides/): Practical process and cost decisions
 - [Reference](https://makerprinttools.com/reference/): Material selection and handling reference
 - [PLA](https://makerprinttools.com/reference/materials/pla/), [PETG](https://makerprinttools.com/reference/materials/petg/), [ABS](https://makerprinttools.com/reference/materials/abs/), [ASA](https://makerprinttools.com/reference/materials/asa/), [TPU](https://makerprinttools.com/reference/materials/tpu/), [Nylon](https://makerprinttools.com/reference/materials/nylon/), [Polycarbonate](https://makerprinttools.com/reference/materials/polycarbonate/), and [Standard vs Tough Resin](https://makerprinttools.com/reference/materials/standard-tough-resin/): material selection, trade-offs, handling, moisture, and shrinkage context
 - [Layer Height Guide](https://makerprinttools.com/guides/layer-height/), [Volumetric Flow Guide](https://makerprinttools.com/guides/volumetric-flow/), [Wall Thickness Guide](https://makerprinttools.com/guides/wall-thickness/), and [3D Print Cost Guide](https://makerprinttools.com/guides/3d-print-cost/): decision context for workbench calculators
-- [Comparisons](https://makerprinttools.com/guides/): practical material, process, nozzle, and layer-height choices, including [PLA vs PETG](https://makerprinttools.com/guides/comparisons/pla-vs-petg/) and [FDM vs Resin](https://makerprinttools.com/guides/comparisons/fdm-vs-resin/)
-- [Practical fixes](https://makerprinttools.com/guides/): warping, stringing, infill, filament planning, pricing, and support-planning workflows connected to the calculators
+- Comparisons: [PLA vs PETG](https://makerprinttools.com/guides/comparisons/pla-vs-petg/), [PETG vs ABS](https://makerprinttools.com/guides/comparisons/petg-vs-abs/), [ABS vs ASA](https://makerprinttools.com/guides/comparisons/abs-vs-asa/), [FDM vs Resin](https://makerprinttools.com/guides/comparisons/fdm-vs-resin/), [0.4 mm vs 0.6 mm Nozzle](https://makerprinttools.com/guides/comparisons/nozzle-04-vs-06/), [Fine vs Standard Layer Height](https://makerprinttools.com/guides/comparisons/fine-vs-standard-layer-height/)
+- Practical fixes: [Reduce Warping](https://makerprinttools.com/guides/practical/reduce-warping/), [Reduce Stringing](https://makerprinttools.com/guides/practical/reduce-stringing/), [Infill Strategy](https://makerprinttools.com/guides/practical/infill-strategy/), [Estimate Filament](https://makerprinttools.com/guides/practical/estimate-filament/), [Price 3D Prints](https://makerprinttools.com/guides/practical/price-3d-prints/), [Plan Supports](https://makerprinttools.com/guides/practical/plan-supports/)
 
 ## Notes
 - Calculator results are estimates and should be verified for safety-critical or commercial work.
