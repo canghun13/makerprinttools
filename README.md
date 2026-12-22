@@ -10,7 +10,7 @@ Practical 3D printing calculators for personal makers and small print operations
 
 The published HTML files are the source of truth. Edit them directly.
 
-Do **not** run the `scripts/generate-*.mjs` or `scripts/normalize-header-navigation.mjs` scripts on the repository. They were used to create the first versions of the pages and no longer reproduce them: for example, `generate-calculator-pages.mjs` removes the Guides menu link from 21 calculator pages. Several QA suites load a generator in memory to check that one target page still matches, so keep a generator in step when you change a page it covers.
+Do **not** run the `scripts/generate-*.mjs` or `scripts/normalize-header-navigation.mjs` scripts on the repository. They were used to create the first versions of the pages and no longer reproduce them: for example, `generate-calculator-pages.mjs` removes the Guides menu link from 21 calculator pages. The QA suites no longer use them.
 
 ## Checks before every push
 
