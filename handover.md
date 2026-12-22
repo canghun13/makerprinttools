@@ -25,7 +25,7 @@
 
 1. 시작: `git pull`, 이 문서 확인.
 2. **HTML 파일이 원본이다.** `scripts/generate-*.mjs`, `normalize-header-navigation.mjs`를 저장소에 실행하지 않는다 (예: 계산기 생성기는 21개 페이지의 Guides 메뉴를 지운다). 일부 QA가 생성기를 메모리에서 돌려 대상 페이지와 비교하므로, 생성기가 담당하는 페이지를 고치면 생성기도 같이 맞춘다.
-3. 검사: `for f in scripts/*qa*.mjs; do node "$f" || break; done` (현재 18개).
+3. 검사: `for f in scripts/*qa*.mjs; do node "$f" || break; done` (현재 18개, 12-22 모두 통과).
 4. 페이지를 고쳤으면 `node scripts/update-sitemap-lastmod.mjs` (전체 git 기록 필요).
 5. 브라우저 확인: 로컬 정적 서버 + 1440 / 1024 / 390px, 가로 넘침·JS 오류 없음.
 6. 이 문서 갱신 → commit → push → 배포 후 실제 사이트 확인.
@@ -42,7 +42,7 @@
 ## 5. 알려진 문제와 다음 우선순위
 
 1. **색인 안 된 URL 31개** (12-04 기준: 발견됨-미색인 11, 크롤링됨-미색인 20; 계산기 10, 가이드 5, 레퍼런스 5 포함). URL 목록은 저장소에 없다 → 소유자에게 Search Console 목록을 받아 이번에 보강한 페이지와 대조한다.
-2. 얇은 템플릿 페이지 보강 — 진행 상황은 작업 기록 참고.
+2. 얇은 페이지: 비교 6·실전 6·재료 8개는 12-22에 보강 완료. 남은 짧은 페이지 후보는 계산기 중 본문 110~160단어인 것들(Infill Material, Scale to Fit, Shrinkage, Model Scale, Layer Count 등) — Search Console 미색인 목록과 겹치는 것부터.
 3. 구조화 데이터·og:image 없음 (보류: 효과 대비 우선순위 낮음).
 4. 계산기 결과 숫자에 단위/설명 라벨이 없는 페이지가 있음 (예: Resin Cost 결과 "2.29").
 5. Contact 이메일 수신 여부, AdSense 신청 상태는 저장소 밖 — 소유자 확인 필요.
@@ -55,6 +55,7 @@
 
 ## 7. 작업 기록 (최신이 위)
 
-- **2026-12-22 (2/3) 운영 정리** — README를 실제 운영 방식으로 재작성(생성기 실행 금지 경고). handover를 현재 상태 문서로 재구성, Codex 기록은 `docs/history/`로 이동. sitemap lastmod를 페이지별 실제 수정일로 갱신하는 `scripts/update-sitemap-lastmod.mjs` 추가 (이전: 57개가 7월 23일로 고정). llms.txt에 빠진 17개 URL 추가. 계산기 20개가 주제와 무관하게 같은 관련 링크(3D Print Cost, Model Scale)를 쓰던 것을 페이지별 관련 도구·가이드로 교체(생성기도 동기화), 19개 페이지의 자기 자신 링크 제거. 모바일에서 홈/Guides 허브 섹션 제목이 좁은 열로 찌그러지던 문제 수정(800px 이하 세로 배치). 홈 "Tools by job"에 빠진 Print farm/Motion/Recycling 추가. Tools 허브 상단 "Twenty-one tools" 문구 수정.
+- **2026-12-22 (3/3) 얇은 페이지 보강** — 같은 문단을 공유하던 비교 6, 실전 6, 재료 레퍼런스 8개 본문을 페이지별 내용으로 재작성(약 140 → 320~520단어): 선택 기준 비교표, 증상별 원인표, 점검 순서, 직접 해보는 테스트, 계산 예시(Estimate Filament, Price 3D Prints — 예시 숫자는 계산기 결과와 일치 확인). 온도·브랜드 수치는 넣지 않고 스풀 라벨·데이터시트를 따르게 함. 재료 8개의 같은 lede 문장과 Guides/Reference 허브의 같은 lede를 각각 고유하게 변경. Reference 허브에 빠져 있던 Stepper Motion, Filament Extrusion 레퍼런스 링크 추가. CSS에 본문 목록(`ul.checklist`, `ol.steps`)과 비교표(`table.compare`) 스타일 추가. 생성기 `generate-phase7-content.mjs`, `generate-reference-pages.mjs`는 이 페이지들을 더 이상 재현하지 않음(실행 금지 규칙 그대로).
+- **2026-12-22 (2/3) 운영 정리** `e225434` — README를 실제 운영 방식으로 재작성(생성기 실행 금지 경고). handover를 현재 상태 문서로 재구성, Codex 기록은 `docs/history/`로 이동. sitemap lastmod를 페이지별 실제 수정일로 갱신하는 `scripts/update-sitemap-lastmod.mjs` 추가 (이전: 57개가 7월 23일로 고정). llms.txt에 빠진 17개 URL 추가. 계산기 20개가 주제와 무관하게 같은 관련 링크(3D Print Cost, Model Scale)를 쓰던 것을 페이지별 관련 도구·가이드로 교체(생성기도 동기화), 19개 페이지의 자기 자신 링크 제거. 모바일에서 홈/Guides 허브 섹션 제목이 좁은 열로 찌그러지던 문제 수정(800px 이하 세로 배치). 홈 "Tools by job"에 빠진 Print farm/Motion/Recycling 추가. Tools 허브 상단 "Twenty-one tools" 문구 수정.
 - **2026-12-22 (1/3) 빈칸 입력 오류 수정** `1852f71` — `site.js` 계산기 26개 중 17개가 빈칸을 0으로 계산하던 문제(실제 사이트: 3D Print Cost 스풀 가격을 비우면 재료비 0으로 6.71 표시). 공통 `blankRequiredField()`로 모든 필수 숫자 칸의 빈칸을 거부. 예외: Model Scale `weight`, 프리셋 재료 선택 시 `density`. 오류 시 Copy/Print 비활성화와 Reset 버튼을 26개 전부에 적용. 신규 `scripts/blank-input-qa.mjs` (26개 계산기, 빈칸 216건). 로컬 Chrome 82페이지 × 3폭 이상 없음.
 - 2026-12-08 이전: `docs/history/handover-log-2026-07-to-2026-12.md`

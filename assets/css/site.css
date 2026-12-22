@@ -66,6 +66,13 @@ h3{font-size:1.22rem}
 .formula,.note{background:var(--green-soft);border-left:4px solid var(--green);padding:16px 18px;margin:22px 0}
 .content{max-width:780px}
 .content h2{margin-top:42px}
+.content ul.checklist,.content ol.steps{list-style:disc;padding-left:22px;margin:12px 0}
+.content ol.steps{list-style:decimal}
+.table-wrap{overflow-x:auto;margin:18px 0}
+.compare{width:100%;border-collapse:collapse;font-size:.95rem}
+.compare th,.compare td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.compare thead th{background:var(--panel)}
+.content h3{margin-top:26px}
 .content li+li{margin-top:8px}
 .related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .related a{border:1px solid var(--line);padding:16px;background:var(--panel);font-weight:720}
