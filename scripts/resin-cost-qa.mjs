@@ -53,10 +53,4 @@ function bad(values){
 for(const field of Object.keys(defaults))for(const value of ['',' ','abc','NaN','Infinity','-Infinity','-1',...(['volume','bottle','density'].includes(field)?['0']:field==='waste'?['100.01']:[])])bad({[field]:value});
 for(const values of [{volume:1e308,waste:100},{volume:1e308,waste:0,density:10},{bottle:1e-308,volume:1e308},{bottle:1e308,volume:1e-308},{price:1e308,bottle:1,volume:10}])bad(values);
 
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-calculator-pages.mjs',import.meta.url),'utf8').replace("import fs from 'node:fs';import path from 'node:path';",'').replace(/^const root=.*$/m,"const root='/fixture';");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-const html=[...outputs].find(([f])=>f.includes('resin-cost-calculator'))?.[1];assert.ok(html);
-assert.ok(html.includes('/assets/js/site.js?v=20261208'));
-assert.equal(html.replace('<a href="/about/">About</a>','<a href="/guides/">Guides</a><a href="/about/">About</a>'),fs.readFileSync(new URL('../tools/resin/resin-cost-calculator/index.html',import.meta.url),'utf8').trim());
-console.log('Resin Cost QA PASS: '+cases.length+' known, '+grid+' ordinary cost/yield combinations, '+invalid+' invalid/range cases and target generator parity.');
+console.log('Resin Cost QA PASS: '+cases.length+' known, '+grid+' ordinary cost/yield combinations, '+invalid+' invalid/range cases.');

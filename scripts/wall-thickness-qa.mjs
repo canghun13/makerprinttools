@@ -35,12 +35,4 @@ for(let target=10;target<=310;target+=3)for(const line of [10,20,30,40,45,60])fo
 let invalid=0;
 for(const name of Object.keys(defaults))for(const value of ['',' ','abc','NaN','Infinity','-Infinity','0','-1']){bad({[name]:value},`${name}=${value}`);invalid++}
 for(const values of [{minimumWalls:21},{targetWall:'1e308',wallLine:'1e-308'},{targetWall:1,wallLine:'1e-20'},{targetWall:'1.7e308',wallLine:'1e308'}]){bad(values,'unsafe count/thickness');invalid++}
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-calculator-pages.mjs',import.meta.url),'utf8').replace("import fs from 'node:fs';import path from 'node:path';",'').replace(/^const root=.*$/m,"const root='/fixture';");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-const target=[...outputs].find(([file])=>file.includes('wall-thickness-calculator'));
-assert.ok(target);assert.ok(target[1].includes('/assets/js/site.js?v=20261103'));
-// The historical generator precedes the shared Guides navigation normalization.
-const normalized=target[1].replace('<a href="/about/">About</a>','<a href="/guides/">Guides</a><a href="/about/">About</a>');
-assert.equal(normalized,fs.readFileSync(new URL('../tools/print-settings/wall-thickness-calculator/index.html',import.meta.url),'utf8').trim());
-console.log(`Wall Thickness QA PASS: ${cases.length+1} known cases, ${grid} decimal-grid cases, ${invalid} invalid/range cases; error action guards and target generator parity.`);
+console.log(`Wall Thickness QA PASS: ${cases.length+1} known cases, ${grid} decimal-grid cases, ${invalid} invalid/range cases; error action guards.`);

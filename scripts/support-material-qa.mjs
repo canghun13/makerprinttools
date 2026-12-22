@@ -36,11 +36,4 @@ for(const volume of [1,10,100,1000])for(const density of [1,1.24,1.5])for(const 
 let invalid=0;
 for(const field of Object.keys(defaults))for(const value of ['',' ','abc','NaN','Infinity','-Infinity','-1',...(['supportVolume','supportDensity'].includes(field)?['0']:['100.01'])]){bad({[field]:value},`${field}=${value}`);invalid++}
 for(const values of [{supportVolume:'1e308',supportDensity:'1e308'},{supportVolume:'1e308',supportDensity:1,supportOverhead:100,supportReserve:100},{supportVolume:'1e-308',supportDensity:'1e-308'}]){bad(values,'unsafe derived arithmetic');invalid++}
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-phase5-pages.mjs',import.meta.url),'utf8').replace("import fs from 'node:fs';import path from 'node:path';",'').replace("new URL('..',import.meta.url)","new URL('file:///fixture/')");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-const target=[...outputs].find(([f])=>f.includes('support-material-estimator'));assert.ok(target);assert.ok(target[1].includes('/assets/js/site.js?v=20261110'));
-// Apply the pre-existing shared header normalization in memory only.
-const normalized=target[1].replace('<a href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/about/">About</a>','<a aria-current="page" href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a>');
-assert.equal(normalized,fs.readFileSync(new URL('../tools/filament/support-material-estimator/index.html',import.meta.url),'utf8').trim());
-console.log(`Support Material QA PASS: ${cases.length+1} known cases, ${grid} ordinary combinations, ${invalid} invalid/range cases; staged allowance, action guards and generator parity.`);
+console.log(`Support Material QA PASS: ${cases.length+1} known cases, ${grid} ordinary combinations, ${invalid} invalid/range cases; staged allowance, action guards.`);

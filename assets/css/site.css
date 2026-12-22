@@ -53,6 +53,7 @@ h3{font-size:1.22rem}
 .calc-panel h2,.result-panel h2{font-size:1.35rem}
 .field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .field{display:flex;flex-direction:column;gap:6px}
+.field[hidden]{display:none}
 .field.full{grid-column:1/-1}
 .field label{font-weight:740}
 .field small{color:var(--muted);line-height:1.35}

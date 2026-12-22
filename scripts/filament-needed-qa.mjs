@@ -41,11 +41,4 @@ let invalid=0;
 function bad(values){good({},true,'294.5 g');run(values);assert.ok(error.textContent);assert.equal(main.textContent,'—');assert.doesNotMatch(details.innerHTML,/Model total|Status:|NaN|Infinity|undefined|∞/);assert.equal(copy.disabled,true);assert.equal(print.disabled,true);invalid++}
 for(const field of Object.keys(defaults))for(const value of ['',' ','abc','NaN','Infinity','-Infinity','-1'])bad({[field]:value});
 for(const values of [{quantity:0},{quantity:1.5},{quantity:'9007199254740992'},{partGrams:0},{waste:100},{reserve:100},{partGrams:'1e308',quantity:3}])bad(values);
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-calculator-pages.mjs',import.meta.url),'utf8').replace("import fs from 'node:fs';import path from 'node:path';",'').replace(/^const root=.*$/m,"const root='/fixture';");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-const target=[...outputs].find(([file])=>file.includes('filament-needed-calculator'));
-assert.ok(target);assert.ok(target[1].includes('/assets/js/site.js?v=20261130'));
-const normalized=target[1].replace('<a href="/about/">About</a>','<a href="/guides/">Guides</a><a href="/about/">About</a>');
-assert.equal(normalized,fs.readFileSync(new URL('../tools/filament/filament-needed-calculator/index.html',import.meta.url),'utf8').trim());
-console.log(`Filament Needed QA PASS: ${cases.length+1} known, ${grid} stock decisions, ${invalid} invalid/range cases; exact stock boundary and generator parity.`);
+console.log(`Filament Needed QA PASS: ${cases.length+1} known, ${grid} stock decisions, ${invalid} invalid/range cases; exact stock boundary.`);

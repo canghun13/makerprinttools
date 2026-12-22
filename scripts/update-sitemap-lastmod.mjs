@@ -6,13 +6,13 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const root = new URL('..', import.meta.url).pathname;
-const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trimEnd();
 if (git('rev-parse', '--is-shallow-repository') === 'true') {
   console.error('Shallow clone: run `git fetch --unshallow origin main` first so dates are correct.');
   process.exit(1);
 }
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
-const dirty = new Set(git('status', '--porcelain').split('\n').filter(Boolean).map(line => line.slice(3)));
+const dirty = new Set(git('status', '--porcelain', '--untracked-files=all').split('\n').filter(Boolean).map(line => line.slice(3)));
 const file = `${root}sitemap.xml`;
 let changed = 0;
 const xml = fs.readFileSync(file, 'utf8').replace(

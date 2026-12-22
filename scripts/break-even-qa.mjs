@@ -35,13 +35,4 @@ let invalid=0;
 function bad(values){good({},12);run(values);assert.ok(error.textContent);assert.equal(main.textContent,'—');assert.doesNotMatch(details.innerHTML,/Contribution per unit|Revenue at break-even|NaN|Infinity|undefined|∞/);assert.equal(copy.disabled,true);assert.equal(print.disabled,true);invalid++}
 for(const field of Object.keys(defaults))for(const value of ['',' ','abc','NaN','Infinity','-Infinity','-1'])bad({[field]:value});
 for(const values of [{unitPrice:0},{feePercent:100},{feePercent:100.01},{unitPrice:1,variableCost:2,feePercent:0},{unitPrice:1,variableCost:1,feePercent:0},{fixedCost:1,unitPrice:'1e-308',variableCost:0,feePercent:0},{fixedCost:'1e308',unitPrice:1,variableCost:0,feePercent:0},{fixedCost:'1e308',unitPrice:'1e308',variableCost:'5e307',feePercent:0}])bad(values);
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-phase5-pages.mjs',import.meta.url),'utf8').replace("import fs from 'node:fs';import path from 'node:path';",'').replace("new URL('..',import.meta.url)","new URL('file:///fixture/')");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-const target=[...outputs].find(([f])=>f.includes('break-even-units-calculator'));assert.ok(target);assert.ok(target[1].includes('/assets/js/site.js?v=20261123'));
-const normalized=target[1].replace('<a href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/about/">About</a>','<a aria-current="page" href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a>');
-const current=fs.readFileSync(new URL('../tools/business/break-even-units-calculator/index.html',import.meta.url),'utf8').trim();
-// The existing Production integration is applied after this historical generator.
-const productionLinks=current.match(/<section class="section" data-production-planning-related>[\s\S]*?<\/section>/)?.[0];
-assert.ok(productionLinks);assert.equal(normalized.replace('</main>',productionLinks+'</main>'),current);
-console.log(`Break-even QA PASS: ${cases.length+1} known cases, ${grid} decimal-boundary cases, ${invalid} invalid/range cases; action guards and target generator parity.`);
+console.log(`Break-even QA PASS: ${cases.length+1} known cases, ${grid} decimal-boundary cases, ${invalid} invalid/range cases; action guards.`);

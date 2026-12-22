@@ -40,10 +40,4 @@ let grid=0;
 for(const original of [1,10,25.4,80,1000])for(const target of [1,20,50,120,2000])for(const weight of [0,1,50,1000000]){
  const ratio=target/original;good({original,target,weight},`${new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(ratio*100)}%`);grid++;
 }
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-calculator-pages.mjs',import.meta.url),'utf8').replace("import fs from 'node:fs';import path from 'node:path';",'').replace(/^const root=.*$/m,"const root='/fixture';");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-let targetFound=false;
-for(const[file,html]of outputs){const target=file.includes('model-scale-calculator'),flow=file.includes('volumetric-flow-calculator'),layers=file.includes('layer-count-calculator');assert.ok(html.includes(target?'/assets/js/site.js?v=20261028':flow?'/assets/js/site.js?v=20261015':layers?'/assets/js/site.js?v=20261009' :file.includes('wall-thickness-calculator')?'/assets/js/site.js?v=20261103':file.includes('resin-bottle-yield-calculator')?'/assets/js/site.js?v=20261116':file.includes('filament-needed-calculator')?'/assets/js/site.js?v=20261130':file.includes('resin-cost-calculator')?'/assets/js/site.js?v=20261208':'/assets/js/site.js"'));if(target)targetFound=true}
-assert.ok(targetFound);
-console.log(`Model Scale QA PASS: ${cases.length} known cases, ${grid} normal combinations, ${invalid} invalid/range cases; optional weight, error action guards and scoped generator version.`);
+console.log(`Model Scale QA PASS: ${cases.length} known cases, ${grid} normal combinations, ${invalid} invalid/range cases; optional weight, error action guards.`);

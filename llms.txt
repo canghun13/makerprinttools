@@ -31,7 +31,9 @@
 - [Wall Thickness Calculator](https://makerprinttools.com/tools/print-settings/wall-thickness-calculator/): Target wall thickness translated into perimeter count
 - [Resin Bottle Yield Calculator](https://makerprinttools.com/tools/resin/resin-bottle-yield-calculator/): Bottle yield and resin inventory for a production run
 - [Hollow Model Resin Savings Calculator](https://makerprinttools.com/tools/resin/hollow-model-resin-savings-calculator/): Solid versus hollow resin use and avoided material cost
-- [Print Time Estimator](https://makerprinttools.com/tools/print-settings/print-time-estimator/): Print time from extrusion path length, travel length, speeds, and overhead
+- [Print Time Estimator](https://makerprinttools.com/tools/print-settings/print-time-estimator/): Print time from filament grams and a past print, average flow rate, or toolpath length
+- [3D Printer Hourly Rate Calculator](https://makerprinttools.com/tools/cost/3d-printer-hourly-rate-calculator/): Machine rate to charge per hour from payback period, weekly print hours, upkeep, power, failures, and margin
+- [Pause Layer Calculator](https://makerprinttools.com/tools/print-settings/pause-layer-calculator/): Layer to pause at for embedding magnets or nuts, or changing filament color
 - [Infill Material Estimator](https://makerprinttools.com/tools/filament/infill-material-estimator/): Internal infill volume and mass from model envelope, shell, infill, and density
 - [Support Material Estimator](https://makerprinttools.com/tools/filament/support-material-estimator/): Support mass with interface and loss allowances
 - [Scale to Fit Build Volume Calculator](https://makerprinttools.com/tools/geometry/scale-to-fit-build-volume-calculator/): Largest uniform scale that fits a build volume with clearance

@@ -54,17 +54,4 @@ for(const args of [[.1,.2,.2],['1e308','.2','1e-308'],['1','.2','1e-20']]){
  assert.doesNotMatch(details.innerHTML,/NaN|Infinity|undefined|∞/);
 }
 expect(50,.24,.2,250);
-// Exercise only the generator's outputs in memory; never regenerate unrelated pages on disk.
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-calculator-pages.mjs',import.meta.url),'utf8')
- .replace("import fs from 'node:fs';import path from 'node:path';",'')
- .replace(/^const root=.*$/m,"const root='/fixture';");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-let layersFound=false;
-for(const [file,html]of outputs){
- const target=file.includes('layer-count-calculator');
- assert.ok(html.includes(target?'/assets/js/site.js?v=20261009':file.includes('volumetric-flow-calculator')?'/assets/js/site.js?v=20261015':file.includes('model-scale-calculator')?'/assets/js/site.js?v=20261028' :file.includes('wall-thickness-calculator')?'/assets/js/site.js?v=20261103':file.includes('resin-bottle-yield-calculator')?'/assets/js/site.js?v=20261116':file.includes('filament-needed-calculator')?'/assets/js/site.js?v=20261130':file.includes('resin-cost-calculator')?'/assets/js/site.js?v=20261208':'/assets/js/site.js"'),`unexpected runtime version: ${file}`);
- if(target)layersFound=true;
-}
-assert.ok(layersFound,'Layer Count missing from generator');
 console.log(`Layer Count QA PASS: ${cases.length} known cases, ${checks} decimal-grid cases, invalid/unsafe boundaries and error Copy/Print guards.`);

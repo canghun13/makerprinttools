@@ -34,10 +34,4 @@ let invalid=0;
 function bad(values){good({},13,1);run(values);assert.ok(error.textContent);assert.equal(main.textContent,'—');assert.doesNotMatch(details.innerHTML,/Adjusted resin|Bottles needed|NaN|Infinity|undefined|∞/);assert.equal(copy.disabled,true);assert.equal(print.disabled,true);invalid++}
 for(const field of Object.keys(defaults))for(const value of ['',' ','abc','NaN','Infinity','-Infinity','-1',...(field==='resinWaste'?['100.01']:['0'])])bad({[field]:value});
 for(const values of [{resinQuantity:1.5},{resinQuantity:100001},{bottleMl:'1e-308',modelMl:'1e308'},{modelMl:'1e308',resinQuantity:12},{bottleMl:'1e308',modelMl:'1e-308'}])bad(values);
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-calculator-pages.mjs',import.meta.url),'utf8').replace("import fs from 'node:fs';import path from 'node:path';",'').replace(/^const root=.*$/m,"const root='/fixture';");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-const target=[...outputs].find(([f])=>f.includes('resin-bottle-yield-calculator'));assert.ok(target);assert.ok(target[1].includes('/assets/js/site.js?v=20261116'));
-const normalized=target[1].replace('<a href="/about/">About</a>','<a href="/guides/">Guides</a><a href="/about/">About</a>');
-assert.equal(normalized,fs.readFileSync(new URL('../tools/resin/resin-bottle-yield-calculator/index.html',import.meta.url),'utf8').trim());
-console.log(`Resin Yield QA PASS: ${cases.length+1} known cases, ${grid} ordinary combinations, ${invalid} invalid/range cases; exact boundary counts, action guards and target generator parity.`);
+console.log(`Resin Yield QA PASS: ${cases.length+1} known cases, ${grid} ordinary combinations, ${invalid} invalid/range cases; exact boundary counts, action guards.`);

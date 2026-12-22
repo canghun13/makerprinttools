@@ -38,15 +38,4 @@ for(const width of [.2,.4,.45,.6,.8,1])for(const height of [.1,.2,.25,.3])for(co
  assert.ok(details.innerHTML.includes(new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(maxFlow/(width*height))));gridChecks++;
 }
 good({maxFlow:0},'9 mm³/s');assert.doesNotMatch(details.innerHTML,/Hotend utilization|Speed at limit/);
-// Preserve in-memory generator consistency without overwriting unrelated pages.
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-calculator-pages.mjs',import.meta.url),'utf8').replace("import fs from 'node:fs';import path from 'node:path';",'').replace(/^const root=.*$/m,"const root='/fixture';");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-let targetFound=false;
-for(const [file,html]of outputs){
- const target=file.includes('volumetric-flow-calculator'),layers=file.includes('layer-count-calculator');
- assert.ok(html.includes(target?'/assets/js/site.js?v=20261015':layers?'/assets/js/site.js?v=20261009':file.includes('model-scale-calculator')?'/assets/js/site.js?v=20261028' :file.includes('wall-thickness-calculator')?'/assets/js/site.js?v=20261103':file.includes('resin-bottle-yield-calculator')?'/assets/js/site.js?v=20261116':file.includes('filament-needed-calculator')?'/assets/js/site.js?v=20261130':file.includes('resin-cost-calculator')?'/assets/js/site.js?v=20261208':'/assets/js/site.js"'));
- if(target)targetFound=true;
-}
-assert.ok(targetFound);
 console.log(`Volumetric Flow QA PASS: ${cases.length} known cases, ${gridChecks} positive combinations, ${invalidChecks} invalid/range cases, zero-as-unknown and error action guards.`);

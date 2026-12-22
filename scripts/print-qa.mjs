@@ -26,6 +26,6 @@ for(const needle of ['function addPrintRecord(form)', "form.addEventListener('re
 }
 
 console.log(`Print QA checked ${calculators.length} calculator pages.`);
-if(calculators.length!==42)errors.push(`calculator count changed: expected 42, got ${calculators.length}`);
+if(calculators.length!==44)errors.push(`calculator count changed: expected 44, got ${calculators.length}`);
 if(errors.length)throw Error(errors.join('\n'));
-console.log('Print QA PASS: shared print runtime, record structure, controls, and 42-page coverage are present.');
+console.log('Print QA PASS: shared print runtime, record structure, controls, and 44-page coverage are present.');

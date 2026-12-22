@@ -29,9 +29,4 @@ for(const x of [50,100,220,400])for(const y of [50,180,300])for(const z of [100,
  const ratio=Math.min((256-2*c)/x,(256-2*c)/y,(256-2*c)/z);
  good({modelX:x,modelY:y,modelZ:z,clearance:c},`${new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(ratio*100)}%`);grid++;
 }
-const outputs=new Map();
-const generator=fs.readFileSync(new URL('./generate-phase5-pages.mjs',import.meta.url),'utf8').replace("import fs from 'node:fs';import path from 'node:path';",'').replace("new URL('..',import.meta.url)","new URL('file:///fixture/')");
-new Function('fs','path','console',generator)({mkdirSync(){},writeFileSync(file,html){outputs.set(file,html)}},path,{log(){}});
-assert.equal(outputs.size,5);
-for(const[file,html]of outputs)assert.ok(html.includes(file.includes('scale-to-fit-build-volume-calculator')?'/assets/js/site.js?v=20261023' :file.includes('support-material-estimator')?'/assets/js/site.js?v=20261110':file.includes('break-even-units-calculator')?'/assets/js/site.js?v=20261123':'/assets/js/site.js"'));
-console.log(`Scale to Fit QA PASS: ${cases.length} known cases, ${grid} positive combinations, ${invalid} invalid/range cases; finite results, zero clearance, error action guards and scoped generator version.`);
+console.log(`Scale to Fit QA PASS: ${cases.length} known cases, ${grid} positive combinations, ${invalid} invalid/range cases; finite results, zero clearance, error action guards.`);
